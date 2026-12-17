@@ -39,20 +39,14 @@ def init_db():
         """)
 
 
-def validate_form(form):
-    """Return (values, None) when the form is valid, otherwise (None, error message)."""
+def read_form(form):
+    """Read the three form fields. Returns None if something is missing."""
     employee = form.get("employee", "").strip()
     work_date = form.get("work_date", "").strip()
     shift_type = form.get("shift_type", "")
-    if not employee or len(employee) > 50:
-        return None, "Enter an employee name (maximum 50 characters)."
-    try:
-        date.fromisoformat(work_date)
-    except ValueError:
-        return None, "Choose a valid date."
-    if shift_type not in SHIFTS:
-        return None, "Choose a valid shift."
-    return (employee, work_date, shift_type), None
+    if not employee or not work_date or shift_type not in SHIFTS:
+        return None
+    return employee, work_date, shift_type
 
 
 @app.get("/")
@@ -70,9 +64,9 @@ def home():
 
 @app.post("/add")
 def add_shift():
-    values, error = validate_form(request.form)
-    if error:
-        flash(error, "error")
+    values = read_form(request.form)
+    if values is None:
+        flash("Please fill in all fields.", "error")
         return redirect(url_for("home"))
     init_db()
     try:
@@ -81,39 +75,6 @@ def add_shift():
         flash("Shift added.", "success")
     except sqlite3.IntegrityError:
         flash(DUPLICATE_MESSAGE, "error")
-    return redirect(url_for("home"))
-
-
-@app.route("/edit/<int:assignment_id>", methods=["GET", "POST"])
-def edit_shift(assignment_id):
-    init_db()
-    with get_db() as db:
-        item = db.execute("SELECT * FROM assignments WHERE id = ?", (assignment_id,)).fetchone()
-    if item is None:
-        flash("Assignment not found.", "error")
-        return redirect(url_for("home"))
-    if request.method == "POST":
-        values, error = validate_form(request.form)
-        if error:
-            flash(error, "error")
-        else:
-            try:
-                with get_db() as db:
-                    db.execute("UPDATE assignments SET employee = ?, work_date = ?, shift_type = ? WHERE id = ?",
-                               (*values, assignment_id))
-                flash("Shift updated.", "success")
-                return redirect(url_for("home"))
-            except sqlite3.IntegrityError:
-                flash(DUPLICATE_MESSAGE, "error")
-    return render_template("edit.html", item=item, shifts=SHIFTS)
-
-
-@app.post("/delete/<int:assignment_id>")
-def delete_shift(assignment_id):
-    init_db()
-    with get_db() as db:
-        db.execute("DELETE FROM assignments WHERE id = ?", (assignment_id,))
-    flash("Shift removed.", "success")
     return redirect(url_for("home"))
 
 
