@@ -1,12 +1,83 @@
-from flask import Flask, render_template
+import sqlite3
+from contextlib import contextmanager
+from datetime import date
+from pathlib import Path
+
+from flask import Flask, flash, redirect, render_template, request, url_for
 
 app = Flask(__name__)
+app.secret_key = "group8-course-project"  # needed for flash messages
+
+DB_FILE = Path(__file__).with_name("shifts.db")
+SHIFTS = {"Morning": "07:00-15:00", "Evening": "15:00-23:00", "Night": "23:00-07:00"}
+DUPLICATE_MESSAGE = "This employee already has this shift on the selected date."
+
+
+@contextmanager
+def get_db():
+    """Open the database, save the changes and always close it again."""
+    db = sqlite3.connect(DB_FILE)
+    db.row_factory = sqlite3.Row
+    try:
+        yield db
+        db.commit()
+    finally:
+        db.close()
+
+
+def init_db():
+    """Create the assignments table the first time the app runs."""
+    with get_db() as db:
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS assignments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                employee TEXT NOT NULL,
+                work_date TEXT NOT NULL,
+                shift_type TEXT NOT NULL,
+                UNIQUE(employee, work_date, shift_type)
+            )
+        """)
+
+
+def read_form(form):
+    """Read the three form fields. Returns None if something is missing."""
+    employee = form.get("employee", "").strip()
+    work_date = form.get("work_date", "").strip()
+    shift_type = form.get("shift_type", "")
+    if not employee or not work_date or shift_type not in SHIFTS:
+        return None
+    return employee, work_date, shift_type
 
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    init_db()
+    with get_db() as db:
+        assignments = db.execute("""
+            SELECT * FROM assignments
+            ORDER BY work_date,
+            CASE shift_type WHEN 'Morning' THEN 1 WHEN 'Evening' THEN 2 ELSE 3 END,
+            employee
+        """).fetchall()
+    return render_template("index.html", assignments=assignments, shifts=SHIFTS, today=date.today().isoformat())
+
+
+@app.post("/add")
+def add_shift():
+    values = read_form(request.form)
+    if values is None:
+        flash("Please fill in all fields.", "error")
+        return redirect(url_for("home"))
+    init_db()
+    try:
+        with get_db() as db:
+            db.execute("INSERT INTO assignments (employee, work_date, shift_type) VALUES (?, ?, ?)", values)
+        flash("Shift added.", "success")
+    except sqlite3.IntegrityError:
+        flash(DUPLICATE_MESSAGE, "error")
+    return redirect(url_for("home"))
 
 
 if __name__ == "__main__":
+    init_db()
     app.run(debug=False)

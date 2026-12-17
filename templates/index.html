@@ -18,18 +18,21 @@
   <main class="wrap layout">
     <section class="card">
       <h2>Add shift</h2>
-      <form action="/add" method="post">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="alert {{ category }}">{{ message }}</p>
+      {% endfor %}
+      <form action="{{ url_for('add_shift') }}" method="post">
         <label for="employee">Employee</label>
         <input id="employee" name="employee" maxlength="50" placeholder="e.g. Maria Silva" required>
 
         <label for="work_date">Date</label>
-        <input id="work_date" name="work_date" type="date" required>
+        <input id="work_date" name="work_date" type="date" value="{{ today }}" required>
 
         <label for="shift_type">Shift</label>
         <select id="shift_type" name="shift_type">
-          <option value="Morning">Morning · 07:00-15:00</option>
-          <option value="Evening">Evening · 15:00-23:00</option>
-          <option value="Night">Night · 23:00-07:00</option>
+          {% for name, hours in shifts.items() %}
+            <option value="{{ name }}">{{ name }} · {{ hours }}</option>
+          {% endfor %}
         </select>
 
         <button type="submit">Add shift</button>
@@ -40,8 +43,29 @@
     <section class="card">
       <div class="heading">
         <h2>Reception schedule</h2>
+        <span>{{ assignments|length }} assignment{% if assignments|length != 1 %}s{% endif %}</span>
       </div>
-      <p class="empty">No shifts scheduled yet.</p>
+      {% if assignments %}
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Employee</th><th>Shift</th><th>Hours</th></tr>
+            </thead>
+            <tbody>
+            {% for item in assignments %}
+              <tr>
+                <td>{{ item.work_date }}</td>
+                <td>{{ item.employee }}</td>
+                <td><span class="pill {{ item.shift_type|lower }}">{{ item.shift_type }}</span></td>
+                <td>{{ shifts[item.shift_type] }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty">No shifts scheduled yet.</p>
+      {% endif %}
     </section>
   </main>
 
