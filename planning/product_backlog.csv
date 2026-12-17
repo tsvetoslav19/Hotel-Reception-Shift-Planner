@@ -1,0 +1,10 @@
+ID,User story,Priority,Sprint,Owner,Acceptance criterion
+US1,"As a reception manager, I want to enter an employee, date and shift so I can create an assignment.",High,1,Ameni Ben Fadhel,"Form contains employee, date and Morning/Evening/Night fields."
+US2,"As a reception manager, I want a saved shift to appear in the schedule so I can review the rota.",High,1,Tsvetoslav Ivanchev,"New assignment remains visible after refresh."
+US3,"As a reception manager, I want assignments saved between restarts.",High,1,Tsvetoslav Ivanchev,"Assignment is stored in SQLite and appears after restart."
+US4,"As a reception manager, I want to edit a shift when the plan changes.",High,1,Hristo Boyanov,"Edited date/shift replaces old values."
+US5,"As a reception manager, I want to remove an incorrect assignment.",High,1,Hristo Boyanov,"Selected assignment disappears from the schedule."
+US6,"As a reception manager, I want invalid and exact duplicate entries rejected.",High,1,Hristo Boyanov,"Blank/invalid/duplicate entry shows an error and is not stored."
+US7,"As a user, I want a clean page that works on a normal laptop screen.",Medium,1,Ameni Ben Fadhel,"Form and table are readable and consistent."
+US8,"As a manager, I want employee availability checks.",Low,Future,Unassigned,"Not included in current release."
+US9,"As a manager, I want to export the schedule.",Low,Future,Unassigned,"Not included in current release."
