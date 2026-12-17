@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7f8;
+  color: #26343d;
+  font: 15px Arial, Helvetica, sans-serif;
+}
+
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+/* Header */
+header {
+  background: #284d66;
+  color: #fff;
+  padding: 29px 0;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  opacity: .78;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 9px 0 7px;
+}
+
+header p {
+  margin: 0;
+  color: #dce6ec;
+}
+
+/* Page layout */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  padding: 30px 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dce4e8;
+  border-radius: 7px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(27, 50, 63, .04);
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading span {
+  font-size: 13px;
+  color: #78858d;
+}
+
+/* Form */
+label {
+  display: block;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bdc9cf;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+}
+
+form > button {
+  margin-top: 19px;
+  padding: 10px 15px;
+  background: #284d66;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.note {
+  margin: 22px 0 0;
+  color: #6d7b84;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.empty {
+  text-align: center;
+  color: #78858d;
+  padding: 40px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #89949b;
+  font-size: 12px;
+}

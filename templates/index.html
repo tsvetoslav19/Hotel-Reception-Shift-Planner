@@ -4,9 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hotel Reception Shift Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>Hotel Reception Shift Planner</h1>
-  <p>A simple way to prepare and maintain reception shifts.</p>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">GROUP 8 · BUSINESS PROGRAMMING</span>
+      <h1>Hotel Reception Shift Planner</h1>
+      <p>A simple way to prepare and maintain reception shifts.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card">
+      <h2>Add shift</h2>
+      <form action="/add" method="post">
+        <label for="employee">Employee</label>
+        <input id="employee" name="employee" maxlength="50" placeholder="e.g. Maria Silva" required>
+
+        <label for="work_date">Date</label>
+        <input id="work_date" name="work_date" type="date" required>
+
+        <label for="shift_type">Shift</label>
+        <select id="shift_type" name="shift_type">
+          <option value="Morning">Morning · 07:00-15:00</option>
+          <option value="Evening">Evening · 15:00-23:00</option>
+          <option value="Night">Night · 23:00-07:00</option>
+        </select>
+
+        <button type="submit">Add shift</button>
+      </form>
+      <p class="note">Morning 07:00-15:00 · Evening 15:00-23:00 · Night 23:00-07:00</p>
+    </section>
+
+    <section class="card">
+      <div class="heading">
+        <h2>Reception schedule</h2>
+      </div>
+      <p class="empty">No shifts scheduled yet.</p>
+    </section>
+  </main>
+
+  <footer>Group 8 · Hotel Reception Shift Planner</footer>
 </body>
 </html>
