@@ -111,9 +111,76 @@ form > button {
   padding: 40px 0;
 }
 
+/* Messages */
+.alert {
+  padding: 9px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.success {
+  background: #e6f3ea;
+  color: #245f3b;
+}
+
+.error {
+  background: #fbe9e7;
+  color: #8e302b;
+}
+
+/* Schedule table */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 9px;
+  border-bottom: 1px solid #e4eaed;
+  font-size: 13px;
+}
+
+th {
+  background: #edf2f4;
+  color: #455761;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.morning {
+  background: #fdf0c8;
+}
+
+.evening {
+  background: #dcecf8;
+}
+
+.night {
+  background: #eae4f5;
+}
+
 footer {
   text-align: center;
   padding: 24px;
   color: #89949b;
   font-size: 12px;
+}
+
+/* Small screens */
+@media (max-width: 780px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
