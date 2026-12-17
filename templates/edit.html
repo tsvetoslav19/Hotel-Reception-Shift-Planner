@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit shift</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">GROUP 8</span>
+      <h1>Edit shift</h1>
+      <p>Update an existing reception assignment.</p>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <section class="card">
+      <a class="back" href="{{ url_for('home') }}">← Back to schedule</a>
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="alert {{ category }}">{{ message }}</p>
+      {% endfor %}
+      <form method="post">
+        <label for="employee">Employee</label>
+        <input id="employee" name="employee" value="{{ item.employee }}" maxlength="50" required>
+
+        <label for="work_date">Date</label>
+        <input id="work_date" name="work_date" type="date" value="{{ item.work_date }}" required>
+
+        <label for="shift_type">Shift</label>
+        <select id="shift_type" name="shift_type">
+          {% for name, hours in shifts.items() %}
+            <option value="{{ name }}" {% if name == item.shift_type %}selected{% endif %}>{{ name }} · {{ hours }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Save changes</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>Group 8 · Hotel Reception Shift Planner</footer>
+</body>
+</html>

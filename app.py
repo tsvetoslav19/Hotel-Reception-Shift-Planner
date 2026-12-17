@@ -78,6 +78,39 @@ def add_shift():
     return redirect(url_for("home"))
 
 
+@app.route("/edit/<int:assignment_id>", methods=["GET", "POST"])
+def edit_shift(assignment_id):
+    init_db()
+    with get_db() as db:
+        item = db.execute("SELECT * FROM assignments WHERE id = ?", (assignment_id,)).fetchone()
+    if item is None:
+        flash("Assignment not found.", "error")
+        return redirect(url_for("home"))
+    if request.method == "POST":
+        values = read_form(request.form)
+        if values is None:
+            flash("Please fill in all fields.", "error")
+        else:
+            try:
+                with get_db() as db:
+                    db.execute("UPDATE assignments SET employee = ?, work_date = ?, shift_type = ? WHERE id = ?",
+                               (*values, assignment_id))
+                flash("Shift updated.", "success")
+                return redirect(url_for("home"))
+            except sqlite3.IntegrityError:
+                flash(DUPLICATE_MESSAGE, "error")
+    return render_template("edit.html", item=item, shifts=SHIFTS)
+
+
+@app.post("/delete/<int:assignment_id>")
+def delete_shift(assignment_id):
+    init_db()
+    with get_db() as db:
+        db.execute("DELETE FROM assignments WHERE id = ?", (assignment_id,))
+    flash("Shift removed.", "success")
+    return redirect(url_for("home"))
+
+
 if __name__ == "__main__":
     init_db()
     app.run(debug=False)
