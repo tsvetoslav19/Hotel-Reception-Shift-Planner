@@ -1,0 +1,9 @@
+ID,Test,Expected result,Actual result,Result,Checked by,Date
+T01,Open home page,Form and schedule load,,Not run,,
+T02,Add Maria / Monday / Morning,Shift appears in schedule,,Not run,,
+T03,Refresh the page and restart the application,Shift is still present,,Not run,,
+T04,Edit the shift to Evening,Updated shift appears,,Not run,,
+T05,Add an exact duplicate,Error appears and no duplicate is saved,,Not run,,
+T06,Submit an employee name with only spaces,Error appears and record is not saved,,Not run,,
+T07,Remove an assignment and confirm,Assignment is removed,,Not run,,
+T08,Open the app on a second team member's laptop using README,App starts and T01-T07 pass,,Not run,,
