@@ -1,7 +1,7 @@
 # Sprint 1 plan
 
-**Length:** three days
-**Sprint dates:** 16/12/2026 to 18/12/2026
+**Length:** four days
+**Sprint dates:** 16/12/2026 to 19/12/2026
 **Sprint goal:** deliver a working Hotel Reception Shift Planner that can add, save, view, edit and delete reception assignments.
 
 | Time | Work | Main owner | GitHub steps |
@@ -15,7 +15,8 @@
 | 17 Dec, evening | Edit/Delete | Hristo | Step 6 |
 | 17 Dec, evening | Validation and automated tests | Hristo | Step 7 |
 | 17 Dec, evening | README | Hristo | Step 8 |
-| 18 Dec | Manual testing, sprint plan fix, final report and evidence | All (step 9 by Ameni) | Step 9 |
+| 18 Dec | Manual testing, sprint plan fix, video recordings | All | - |
+| 19 Dec | Final report and evidence | Ameni | Step 9 |
 
 ## Definition of done
 - Add, View, Edit and Delete work on a clean local installation.
